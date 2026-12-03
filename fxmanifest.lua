@@ -1,7 +1,7 @@
 fx_version 'cerulean'
 game 'gta5'
 
-name 'metabolism'
+name 'afov_metabolism'
 description 'Metabolism: vitals, needs, body health'
 version '0.1.0'
 
