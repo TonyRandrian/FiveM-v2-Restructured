@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Afov.Metabolism.Client/Afov.Metabolism.Client.csproj" />
+    <Project Path="src/Afov.Metabolism.Contracts/Afov.Metabolism.Contracts.csproj" />
+    <Project Path="src/Afov.Metabolism.Core/Afov.Metabolism.Core.csproj" />
+    <Project Path="src/Afov.Metabolism.Server/Afov.Metabolism.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Afov.Metabolism.Core.Tests/Afov.Metabolism.Core.Tests.csproj" />
+  </Folder>
+</Solution>
