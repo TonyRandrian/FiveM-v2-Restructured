@@ -2,7 +2,7 @@
 
 namespace Afov.Metabolism.Core.Common;
 
-internal static class Gaurd
+internal static class Guard
 {
 
     public static T NotNull<T>(T? value, string paramName)
