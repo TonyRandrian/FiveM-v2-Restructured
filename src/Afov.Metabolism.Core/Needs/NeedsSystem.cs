@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 
 using Afov.Metabolism.Core.Characters;
@@ -21,7 +20,7 @@ public sealed class NeedsSystem : ISimulationSystem
         Guard.NotNull(rates, nameof(rates));
 
         HashSet<string> seenGaugeIds = [with(StringComparer.OrdinalIgnoreCase)];
-        List<NeedDrainRate> ordered = new List<NeedDrainRate>();
+        List<NeedDrainRate> ordered = [];
 
         foreach (NeedDrainRate rate in rates)
         {
