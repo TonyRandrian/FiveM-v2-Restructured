@@ -1,12 +1,58 @@
-﻿using CitizenFX.Core;
+﻿using System;
+
+using Afov.Metabolism.Core.Characters;
+using Afov.Metabolism.Core.Needs;
+using Afov.Metabolism.Core.Simulation;
+using Afov.Metabolism.Server.Configuration;
+using Afov.Metabolism.Server.Configuration.Json;
+using Afov.Metabolism.Server.Logging;
+using Afov.Metabolism.Server.Modules.Vitals;
+using Afov.Metabolism.Server.Networking;
+using Afov.Metabolism.Server.Persistence;
+
+using CitizenFX.Core;
+using CitizenFX.Core.Native;
 
 namespace Afov.Metabolism.Server.Bootstrap;
 
 public sealed class ServerMain : BaseScript
 {
-    
+    private readonly CitizenFxLogger _logger = new();
+
     public ServerMain()
     {
-        Debug.WriteLine("[Metabolism] Server started");
+        try
+        {
+
+        }
+        catch (Exception exception)
+        {
+            _logger.Error("Startup failed, metabolism is disabled.", exception);
+        }
+    }
+
+    private void Start()
+    {
+        string resourceName = API.GetCurrentResourceName();
+        IMetabolismConfigSource configSource = new JsonMetabolismConfigSource(path => API.LoadResourceFile(resourceName, path));
+        MetabolismConfig config = configSource.Load();
+
+        SimulationPipeline pipeline = new(
+        [
+            new NeedsSystem(config.NeedRates)
+        ]);
+
+        ActiveCharacters characters = new(new InMemoryCharacterRepository(), new CharacterFactory(config.Gauges));
+        SimulationRunner runner = new(characters, pipeline, _logger);
+
+        PlayerConnectionEvents connections = new(characters, _logger);
+        connections.Register(EventHandlers);
+        connections.JoinAlreadyConnected(Players);
+
+        new GaugesDebugCommand(characters, Players).Register();
+
+        Tick += new SimulationTicker(runner).OnTickAsync;
+
+        _logger.Info($"Started with {config.Gauges.Count} gauges and {pipeline.Systems.Count} simulation systems.");
     }
 }
