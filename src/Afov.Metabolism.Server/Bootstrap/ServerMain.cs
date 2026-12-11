@@ -23,7 +23,7 @@ public sealed class ServerMain : BaseScript
     {
         try
         {
-
+            Start();
         }
         catch (Exception exception)
         {
