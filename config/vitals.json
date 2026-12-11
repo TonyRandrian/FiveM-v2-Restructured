@@ -1,0 +1,66 @@
+[
+  {
+    "id": "Health",
+    "min": 0,
+    "max": 100,
+    "initialValue": 100,
+    "lowerCriticalThreshold": 20
+  },
+  {
+    "id": "Apnea",
+    "min": 0,
+    "max": 100,
+    "initialValue": 100,
+    "lowerCriticalThreshold": 20
+  },
+  {
+    "id": "Stamina",
+    "min": 0,
+    "max": 100,
+    "initialValue": 100,
+    "lowerCriticalThreshold": 30
+  },
+  {
+    "id": "Hunger",
+    "min": 0,
+    "max": 100,
+    "initialValue": 100,
+    "lowerCriticalThreshold": 15
+  },
+  {
+    "id": "Thirst",
+    "min": 0,
+    "max": 100,
+    "initialValue": 100,
+    "lowerCriticalThreshold": 15
+  },
+  {
+    "id": "Sleep",
+    "min": 0,
+    "max": 100,
+    "initialValue": 100,
+    "lowerCriticalThreshold": 20
+  },
+  {
+    "id": "Hygiene",
+    "min": 0,
+    "max": 100,
+    "initialValue": 100,
+    "lowerCriticalThreshold": 30
+  },
+  {
+    "id": "Bladder",
+    "min": 0,
+    "max": 100,
+    "initialValue": 100,
+    "lowerCriticalThreshold": 15
+  },
+  {
+    "id": "Temperature",
+    "min": 34,
+    "max": 39,
+    "initialValue": 37,
+    "lowerCriticalThreshold": 35,
+    "upperCriticalThreshold": 39
+  }
+]

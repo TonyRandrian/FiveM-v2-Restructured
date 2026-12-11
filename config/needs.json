@@ -1,0 +1,22 @@
+[
+  {
+    "gaugeId": "Hunger",
+    "drainPerSecond": 0.05
+  },
+  {
+    "gaugeId": "Thirst",
+    "drainPerSecond": 0.06
+  },
+  {
+    "gaugeId": "Sleep",
+    "drainPerSecond": 0.02
+  },
+  {
+    "gaugeId": "Hygiene",
+    "drainPerSecond": 0.01
+  },
+  {
+    "gaugeId": "Bladder",
+    "drainPerSecond": 0.02
+  }
+]
